@@ -1,9 +1,8 @@
 /* ==========================================================
    TRAVELA · app.js
-   JavaScript vanilla, sin frameworks.
    ========================================================== */
 
-/* ---------- 1. DATOS ---------- */
+/* ---------- 1. DATOS*/
 
 // Usuario ficticio: SOLO para la simulación educativa.
 const USUARIO_DEMO = { correo: "demo@travela.com", contrasena: "Travela123!" };
@@ -120,7 +119,6 @@ const mensajeDestino = document.getElementById("mensaje-destino");
 
 /* ---------- 4. FUNCIONES AUXILIARES ---------- */
 
-// Crea un elemento con clase y texto (usa textContent, nunca innerHTML).
 function crearElemento(etiqueta, clase, texto) {
   const elemento = document.createElement(etiqueta);
   if (clase) elemento.className = clase;
@@ -128,7 +126,6 @@ function crearElemento(etiqueta, clase, texto) {
   return elemento;
 }
 
-// Pasa a minúsculas y quita tildes para comparar textos.
 function normalizar(texto) {
   return texto.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
@@ -144,7 +141,6 @@ function buscarDestinoPorId(id) {
 }
 
 /* ---------- 5. ALMACENAMIENTO (localStorage) ---------- */
-// Solo se guardan destinos agregados, favoritos y pendientes. Nunca contraseñas.
 
 function guardarDatos() {
   const datos = { destinosAgregados: destinosAgregados, favoritos: favoritos, pendientes: pendientes };
@@ -266,13 +262,17 @@ function crearTarjeta(destino) {
   acciones.appendChild(botonVer);
   acciones.appendChild(crearBotonAccion("♥ Favorito", "favorito", destino.id, favoritos.includes(destino.id)));
   acciones.appendChild(crearBotonAccion("🕒 Pendiente", "pendiente", destino.id, pendientes.includes(destino.id)));
+    // eliminar destinos agregados por el usuario.
+  if (destinosAgregados.some(function (d) { return d.id === destino.id; })) {
+    acciones.appendChild(crearBotonAccion("Eliminar", "eliminar", destino.id));
+  }
 
   cuerpo.appendChild(acciones);
   tarjeta.appendChild(cuerpo);
   return tarjeta;
 }
 
-// Dibuja una lista de destinos dentro de un contenedor.
+// Dibuja una lista de destinos 
 function mostrarCatalogo(lista, contenedor, textoVacio) {
   contenedor.replaceChildren();
   if (lista.length === 0) {
@@ -284,7 +284,7 @@ function mostrarCatalogo(lista, contenedor, textoVacio) {
   });
 }
 
-// Aplica buscador y filtros con filter().
+// Aplica buscador y filtros
 function obtenerDestinosFiltrados() {
   const texto = normalizar(buscador.value);
   const categoria = filtroCategoria.value;
@@ -373,7 +373,7 @@ function mostrarFicha(id) {
   acciones.appendChild(crearBotonAccion(esPendiente ? "Quitar de pendientes" : "🕒 Agregar a pendientes", "pendiente", id, esPendiente));
   contenidoDetalle.appendChild(acciones);
 
-  // Lugares imprescindibles (la descripción solo aparece si existe).
+  // Lugares imprescindibles 
   const itemsLugares = destino.lugares.map(function (lugar) {
     const item = crearElemento("li");
     item.appendChild(crearElemento("strong", "", lugar.nombre));
@@ -393,7 +393,6 @@ function mostrarFicha(id) {
 
 /* ---------- 11. FAVORITOS Y PENDIENTES ---------- */
 
-// Agrega el id a la lista si no está, o lo quita si ya está.
 function alternarEnLista(lista, id) {
   const posicion = lista.indexOf(id);
   if (posicion === -1) {
@@ -412,7 +411,7 @@ function actualizarTodo() {
   }
 }
 
-// DELEGACIÓN DE EVENTOS: un solo "click" por contenedor atiende todos los botones.
+// DELEGACIÓN DE EVENTOS.
 function manejarClicEnDestinos(evento) {
   const boton = evento.target.closest("button[data-accion]");
   if (!boton) return;
@@ -420,6 +419,36 @@ function manejarClicEnDestinos(evento) {
 
   if (boton.dataset.accion === "ver") {
     mostrarFicha(id);
+    return;
+  }
+    if (boton.dataset.accion === "eliminar") {
+    const confirmar = window.confirm("¿Estás segura de que deseas eliminar este destino?");
+
+    if (!confirmar) return;
+
+    destinosAgregados = destinosAgregados.filter(function (d) {
+      return d.id !== id;
+    });
+
+    destinos = destinos.filter(function (d) {
+      return d.id !== id;
+    });
+
+    favoritos = favoritos.filter(function (favorito) {
+      return favorito !== id;
+    });
+
+    pendientes = pendientes.filter(function (pendiente) {
+      return pendiente !== id;
+    });
+
+    if (destinoActualId === id) {
+      destinoActualId = null;
+      mostrarVista("explorar");
+    }
+
+    guardarDatos();
+    actualizarTodo();
     return;
   }
   if (boton.dataset.accion === "favorito") alternarEnLista(favoritos, id);
