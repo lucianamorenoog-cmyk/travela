@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travela · Explora destinos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- PANTALLA DE INICIO DE SESIÓN (simulada) -->
+  <section id="pantalla-login" class="login">
+    <div class="login__tarjeta">
+      <p class="logo">✈ Travela</p>
+      <h1 class="login__titulo">Tu próximo viaje empieza aquí</h1>
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" name="correo" required autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
+          <input type="password" id="contrasena" name="contrasena" required autocomplete="off">
+        </div>
+        <p id="error-login" class="mensaje mensaje--error" role="alert" hidden></p>
+        <button type="submit" class="boton boton--primario boton--ancho">Entrar</button>
+      </form>
+      <div class="demo">
+        <p><strong>Cuenta de demostración</strong></p>
+        <p>Correo: demo@travela.com</p>
+        <p>Contraseña: Travela123!</p>
+        <p class="demo__nota">Inicio de sesión simulado con fines educativos. No uses contraseñas reales.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APLICACIÓN -->
+  <div id="app" class="app" hidden>
+
+    <aside class="barra-lateral">
+      <header class="barra-lateral__marca">
+        <p class="logo">✈ Travela</p>
+      </header>
+      <nav id="menu" aria-label="Navegación principal">
+        <ul class="menu">
+          <li><button type="button" class="menu__boton activo" data-vista="explorar"><span aria-hidden="true">🧭</span><span>Explorar</span></button></li>
+          <li><button type="button" class="menu__boton" data-vista="favoritos"><span aria-hidden="true">♥</span><span>Mis favoritos</span></button></li>
+          <li><button type="button" class="menu__boton" data-vista="pendientes"><span aria-hidden="true">🕒</span><span>Pendientes de visitar</span></button></li>
+          <li><button type="button" class="menu__boton" data-vista="agregar"><span aria-hidden="true">＋</span><span>Agregar destino</span></button></li>
+          <li><button type="button" id="boton-salir" class="menu__boton menu__boton--salir"><span aria-hidden="true">⏻</span><span>Cerrar sesión</span></button></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="contenido">
+
+      <!-- Vista: Explorar -->
+      <section id="vista-explorar" class="vista">
+        <h2>Explorar destinos</h2>
+        <div class="filtros">
+          <div class="campo campo--buscador">
+            <label for="buscador">Buscar por nombre o país</label>
+            <input type="search" id="buscador" placeholder="Ej.: Roma o Perú">
+          </div>
+          <div class="campo">
+            <label for="filtro-categoria">Categoría</label>
+            <select id="filtro-categoria"></select>
+          </div>
+          <div class="campo">
+            <label for="filtro-pais">País</label>
+            <select id="filtro-pais"></select>
+          </div>
+        </div>
+        <p id="contador" class="contador" aria-live="polite"></p>
+        <div id="catalogo" class="catalogo"></div>
+      </section>
+
+      <!-- Vista: Ficha del destino -->
+      <section id="vista-detalle" class="vista" hidden>
+        <button type="button" id="boton-volver" class="boton boton--secundario">← Volver</button>
+        <div id="contenido-detalle"></div>
+      </section>
+
+      <!-- Vista: Favoritos -->
+      <section id="vista-favoritos" class="vista" hidden>
+        <h2>Mis favoritos</h2>
+        <div id="lista-favoritos" class="catalogo"></div>
+      </section>
+
+      <!-- Vista: Pendientes -->
+      <section id="vista-pendientes" class="vista" hidden>
+        <h2>Pendientes de visitar</h2>
+        <div id="lista-pendientes" class="catalogo"></div>
+      </section>
+
+      <!-- Vista: Agregar destino -->
+      <section id="vista-agregar" class="vista" hidden>
+        <h2>Agregar destino</h2>
+        <form id="form-destino" class="formulario" novalidate>
+          <div class="campo">
+            <label for="nombre-destino">Nombre del destino</label>
+            <input type="text" id="nombre-destino" required minlength="2" maxlength="60">
+          </div>
+          <div class="campo">
+            <label for="pais-destino">País</label>
+            <input type="text" id="pais-destino" required minlength="2" maxlength="60">
+          </div>
+          <div class="campo">
+            <label for="categoria-destino">Categoría</label>
+            <select id="categoria-destino" required></select>
+          </div>
+          <div class="campo">
+            <label for="lugares-destino">Lugares imprescindibles</label>
+            <input type="text" id="lugares-destino" required placeholder="Separa los lugares con comas">
+          </div>
+          <p id="mensaje-destino" class="mensaje" role="alert" hidden></p>
+          <button type="submit" class="boton boton--primario">Guardar destino</button>
+        </form>
+      </section>
+
+      <footer class="pie">
+        <p>Proyecto educativo. Tus datos se guardan solo en este navegador.</p>
+      </footer>
+    </main>
+  </div>
+
+</body>
+</html>
