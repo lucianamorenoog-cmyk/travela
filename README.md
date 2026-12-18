@@ -43,7 +43,8 @@ Coloca las fotos en una carpeta `img/` con estos nombres: `cartagena.jpg`, `canc
 - Agregar destino: _pendiente_
 
 ## Limitaciones
-- Sin mapas, sin fotografías para destinos nuevos y sin autenticación real.
+- No incluye mapas ni fotografías automáticas para destinos nuevos.
+- El inicio de sesión es una simulación educativa; no existe autenticación real ni protección de cuentas.
 - Los destinos agregados no se pueden editar ni eliminar.
 - Los datos no se comparten entre dispositivos.
 
